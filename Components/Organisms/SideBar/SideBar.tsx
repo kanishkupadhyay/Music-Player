@@ -1,0 +1,133 @@
+"use client";
+
+import ProfileCard from "@/Components/Molecules/ProfileCard/ProfileCard";
+import IconWithLink from "@/Components/Atoms/IconWithLink/IconWithLink";
+import { usePathname } from "next/navigation";
+import { getPublicLinks, getUserLinks } from "./SideBar.Data";
+import { IIconWithLinkProps } from "@/Components/Atoms/IconWithLink/IconWithLink.Model";
+import Link from "next/link";
+import { User } from "lucide-react";
+import { useSelector, useDispatch } from "react-redux";
+import ToggleTheme from "@/Components/Molecules/ToggleTheme/ToggleTheme";
+import { logout } from "@/store/slice/auth-slice";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+interface Props {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
+  const state = useSelector((state: any) => state.auth);
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  const pathname = usePathname();
+  const firstRoute = pathname?.split("/")[1];
+
+  const publicLinks = getPublicLinks(firstRoute ?? "");
+  const userLinks = getUserLinks(firstRoute ?? "");
+
+  // Close sidebar automatically on route change (mobile)
+  useEffect(() => {
+    if (isOpen) {
+      onClose();
+    }
+  }, [pathname]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("userInfo");
+    dispatch(logout());
+    router.push("/");
+    onClose();
+  };
+
+  const renderLinks = (links: IIconWithLinkProps[]) =>
+    links.map((item, index) => (
+      <IconWithLink
+        key={`${item.text}-${index}`}
+        icon={item.icon}
+        isSelected={item.isSelected}
+        text={item.text}
+        url={item.url}
+      />
+    ));
+
+  return (
+    <>
+      {/* Overlay (mobile only) */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          onClick={onClose}
+        />
+      )}
+
+      <aside
+        className={`
+          page-container fixed top-0 left-0 h-full w-full bg-white z-50
+          transform transition-transform duration-300 ease-in-out
+          md:static md:translate-x-0 md:w-[250px] overflow-auto
+          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+        `}
+      >
+        {/* Close button (mobile only) */}
+        <div className="flex sticky top-0 justify-end p-4 md:hidden">
+          <button onClick={onClose} className="text-xl hover:text-[#ff0b25]">
+            ✕
+          </button>
+        </div>
+
+        {/* Profile + Actions */}
+        <div className="px-5 py-4 border-b border-gray-200">
+          {state.authToken ? (
+            <>
+              <ProfileCard
+                image={state?.user?.imageUrl ?? ""}
+                name={`${state?.user?.firstName} ${state?.user?.lastName}`.trim()}
+                email={state?.user?.email}
+              />
+
+              {/* Mobile only Logout + ToggleTheme */}
+              {isOpen && (
+                <div className="mt-4 flex flex-col items-center justify-center gap-3 md:hidden">
+                  <button
+                    onClick={handleLogout}
+                    className="px-3 py-2 bg-red-500 text-white w-full rounded hover:bg-red-600 transition"
+                  >
+                    Logout
+                  </button>
+                  <ToggleTheme />
+                </div>
+              )}
+            </>
+          ) : (
+            <Link
+              href="/login"
+              className="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 rounded"
+            >
+              <div className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-200">
+                <User size={22} className="text-gray-600" />
+              </div>
+              <span className="font-medium text-gray-700">Login</span>
+            </Link>
+          )}
+        </div>
+
+        {/* Links */}
+        <div className="my-3">{renderLinks(publicLinks)}</div>
+
+        {state.authToken && (
+          <>
+            <h5 className="uppercase px-5 text-[#a7abad]">My music</h5>
+            <div className="my-3">{renderLinks(userLinks)}</div>
+          </>
+        )}
+      </aside>
+    </>
+  );
+};
+
+export default SideBar;
