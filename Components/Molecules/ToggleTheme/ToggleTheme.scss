@@ -1,5 +1,19 @@
 .toggle-theme-container {
+  .theme-icon-dark {
+    display: none;
+  }
+
   svg:hover {
     color: #ff0b25;
+  }
+}
+
+body.dark-theme .toggle-theme-container {
+  .theme-icon-light {
+    display: none;
+  }
+
+  .theme-icon-dark {
+    display: inline-flex;
   }
 }

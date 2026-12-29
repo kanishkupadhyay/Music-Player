@@ -4,6 +4,10 @@
 :root {
   --background: #fdfcff;
   --foreground: #171717;
+  --surface: #ffffff;
+  --surface-muted: #f3f4f6;
+  --surface-raised: #e5e7eb;
+  --border: #d1d5db;
 }
 
 @theme inline {
@@ -11,13 +15,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 html,
@@ -29,15 +26,89 @@ body {
 
 body {
   color: var(--foreground);
-  &.light-theme {
+  background: var(--background);
+
+  .page-container {
     background: var(--background);
+  }
+
+  &.dark-theme {
+    --background: #1b2245;
+    --foreground: #f3f5fc;
+    --surface: #222944;
+    --surface-muted: #2a3352;
+    --surface-raised: #303955;
+    --border: #424b67;
+
+    color: var(--foreground);
+    background: var(--background);
+
     .page-container {
       background: var(--background);
     }
-  }
-  background: #1b2245;
-  .page-container {
-    background: #1b2245;
+
+    [class~="bg-white"],
+    [class~="bg-white/50"],
+    [class~="bg-white/80"],
+    [class~="bg-white/90"],
+    [class~="bg-gray-50"] {
+      background-color: var(--surface);
+    }
+
+    [class~="bg-gray-100"] {
+      background-color: var(--surface-muted);
+    }
+
+    [class~="bg-gray-200"] {
+      background-color: var(--surface-raised);
+    }
+
+    [class~="bg-gray-300"] {
+      background-color: var(--border);
+    }
+
+    [class~="text-black"],
+    [class~="text-gray-900"],
+    [class~="text-gray-800"],
+    [class~="text-gray-700"],
+    [class~="text-gray-600"],
+    [class~="text-gray-500"],
+    [class~="text-gray-400"] {
+      color: #e2e8f0;
+    }
+
+    [class~="text-[#3a3a70]"],
+    [class~="text-[#2d2f6e]"],
+    [class~="text-indigo-600"] {
+      color: #c7d2fe;
+    }
+
+    [class~="text-[#a7abad]"],
+    [class~="text-blue-600"] {
+      color: #bfdbfe;
+    }
+
+    [class~="border-gray-200"],
+    [class~="border-gray-300"] {
+      border-color: var(--border);
+    }
+
+    [class~="hover:bg-gray-100"]:hover,
+    [class~="bg-blue-50"],
+    [class~="hover:bg-blue-50"]:hover {
+      background-color: var(--surface-muted);
+    }
+
+    input,
+    textarea {
+      color: var(--foreground);
+      background-color: var(--surface);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aab4ca;
+    }
   }
 }
 
