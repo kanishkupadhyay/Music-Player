@@ -1,5 +1,7 @@
 import { Notification } from "@/Common/notification";
+import { BackendConstants } from "@/Common/backend-constants";
 import { ICreateArtistForm } from "@/PageViews/CreateArtistForm/CreateArtistForm.Model";
+import uploadToCloudinary from "./cloudinary-upload";
 
 interface CreateArtistPayload
   extends Omit<
@@ -19,28 +21,26 @@ export default async function createArtist(
   data: CreateArtistPayload,
   token: string,
 ) {
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/singer`
-
   if (!data.profileImage) {
     throw new Error("Profile image is required");
   }
 
-  const formData = new FormData();
-  formData.append("name", data.name);
-  formData.append("stageName", data.stageName);
-  formData.append("slug", data.slug);
-  formData.append("bio", data.bio);
-  formData.append("country", data.country);
-  formData.append("genres", JSON.stringify(data.genres));
-  formData.append("socialLinks", JSON.stringify(data.socialLinks));
-  formData.append("profileImage", data.profileImage);
-  formData.append("createdBy", data?.createdBy);
+  const image = await uploadToCloudinary(data.profileImage, "singerImage");
 
-  const res = await fetch(url, {
-    method: "POST",
-    body: formData,
-    headers: { authorization: `Bearer ${token}` },
-  });
+  const res = await fetch(
+    `${BackendConstants.API_BASE}${BackendConstants.SINGER.CREATE}`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        ...data,
+        profileImage: image.secure_url,
+      }),
+      headers: {
+        authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    },
+  );
 
   if (!res.ok) {
     const errorText = await res.text();

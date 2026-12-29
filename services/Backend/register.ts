@@ -1,4 +1,6 @@
 import { Notification } from "@/Common/notification";
+import { BackendConstants } from "@/Common/backend-constants";
+import uploadToCloudinary from "./cloudinary-upload";
 
 interface RegisterPayload {
   firstName: string;
@@ -11,20 +13,21 @@ interface RegisterPayload {
 }
 
 export default async function registerUser(data: RegisterPayload) {
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/user/register`;
+  const image = data.imageUrl
+    ? await uploadToCloudinary(data.imageUrl, "userImage")
+    : null;
 
-  const formData = new FormData();
-  formData.append("firstName", data.firstName);
-  formData.append("lastName", data.lastName);
-  formData.append("email", data.email);
-  formData.append("password", data.password);
-  formData.append("countryCode", data.countryCode);
-  formData.append("phone", data.phone);
-  if (data.imageUrl) {
-    formData.append("imageUrl", data.imageUrl);
-  }
-
-  const res = await fetch(url, { method: "POST", body: formData });
+  const res = await fetch(
+    `${BackendConstants.API_BASE}${BackendConstants.USER.REGISTER}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...data,
+        imageUrl: image?.secure_url,
+      }),
+    },
+  );
 
   if (!res.ok) {
     const errorText = await res.text();

@@ -5,8 +5,10 @@ class CountryRepository extends BaseRepository<any> {
   constructor() {
     super(Country);
   }
-  public async getAllCountries(query) {
-    const { page = 1, limit = 10, title } = query;
+  public async getAllCountries(query: Record<string, string>) {
+    const page = Number(query.page) || 1;
+    const limit = Number(query.limit) || 10;
+    const { title } = query;
     const skip = (page - 1) * limit;
     const searchCondition = title
       ? { title: { $regex: title, $options: "i" } }

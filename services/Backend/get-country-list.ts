@@ -14,8 +14,7 @@ interface CountryListResponse {
 }
 
 export async function getCountryList(): Promise<CountryListResponse> {
-  const response = await musicPlayerFetch(
+  return musicPlayerFetch<CountryListResponse>(
     `${BackendConstants.COUNTRY.LIST}?limit=50`,
   );
-  return response;
 }

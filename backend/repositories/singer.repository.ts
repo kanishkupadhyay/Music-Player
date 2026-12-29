@@ -20,9 +20,7 @@ class SingerRepository extends BaseRepository<any> {
       this.findWithPagination(searchCondition, skip, limit),
       this.count(searchCondition),
     ]);
-    const computedSingers = singers.map((singer: SingerFactory) =>
-      SingerFactory.fromEntity(singer),
-    );
+    const computedSingers = singers.map(SingerFactory.fromEntity);
     return {
       data: computedSingers,
       pagination: {

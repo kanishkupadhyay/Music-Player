@@ -28,21 +28,13 @@ const countries = [
 ];
 
 const seedCountries = async () => {
-  try {
-    const count = await Country.countDocuments();
+  const count = await Country.countDocuments();
 
-    if (count > 0) {
-      console.log("⏭️ Countries already exist, skipping seeder");
-      return;
-    }
-
-    console.log("🌱 Seeding countries...");
-    await Country.insertMany(countries);
-
-    console.log("✅ Countries seeded successfully");
-  } catch (error) {
-    console.error("❌ Seeder error:", error);
+  if (count > 0) {
+    return;
   }
+
+  await Country.insertMany(countries);
 };
 
 export default seedCountries;

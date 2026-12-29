@@ -1,17 +1,29 @@
+interface SingerEntity {
+  _id: string | { toString(): string };
+  name: string;
+  stageName?: string;
+  slug: string;
+  bio?: string;
+  profileImage: string;
+  genres?: string[];
+  country?: string;
+  socialLinks?: {
+    instagram?: { username: string; followersCount?: number | string };
+    youtube?: string;
+    facebook?: string;
+  };
+}
+
 class SingerFactory {
   public id: string;
   public name: string;
-  public stageName: string;
+  public stageName?: string;
   public slug: string;
-  public bio: string;
+  public bio?: string;
   public profileImage: string;
-  public genres: string;
-  public country: string;
-  public socialLinks: {
-    instagram: { username: string; followersCount:number };
-    youtube: string;
-    facebook: string;
-  };
+  public genres?: string[];
+  public country?: string;
+  public socialLinks?: SingerEntity["socialLinks"];
 
   constructor({
     _id,
@@ -23,8 +35,8 @@ class SingerFactory {
     genres,
     country,
     socialLinks,
-  }: SingerFactory) {
-    this.id = _id;
+  }: SingerEntity) {
+    this.id = _id.toString();
     this.name = name;
     this.stageName = stageName;
     this.slug = slug;
@@ -35,7 +47,7 @@ class SingerFactory {
     this.socialLinks = socialLinks;
   }
 
-  public static fromEntity(singerInfo: SingerFactory) {
+  public static fromEntity(singerInfo: SingerEntity) {
     return new SingerFactory(singerInfo);
   }
 }

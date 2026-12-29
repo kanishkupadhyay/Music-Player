@@ -1,4 +1,9 @@
 export const BackendConstants = {
+  API_BASE: "/api/v1",
+  USER: {
+    REGISTER: "/user/register",
+    LOGIN: "/user/login",
+  },
   SINGER: {
     LIST: "/singer",
     DETAILS: "/singer",

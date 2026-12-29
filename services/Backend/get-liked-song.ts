@@ -23,8 +23,7 @@ interface LikedSongsResponse {
 export async function getLikedSongsByUserId(
   userId: string,
 ): Promise<LikedSongsResponse> {
-  const response = await musicPlayerFetch(
+  return musicPlayerFetch<LikedSongsResponse>(
     `${BackendConstants.SONG_LIKE.BY_USER}/${userId}?limit=50`,
   );
-  return response;
 }

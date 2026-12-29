@@ -1,16 +1,19 @@
 import { Notification } from "@/Common/notification";
+import { BackendConstants } from "@/Common/backend-constants";
 
 export default async function loginUser(email: string, password: string) {
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/user/login`;
   const requestBody = { email, password };
 
-  const res = await fetch(url, {
+  const res = await fetch(
+    `${BackendConstants.API_BASE}${BackendConstants.USER.LOGIN}`,
+    {
     method: "POST",
     headers: {
-      "Content-Type": "application/json", // <-- ye missing tha
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(requestBody),
-  });
+    },
+  );
 
   if (!res.ok) {
     const errorText = await res.text();

@@ -1,5 +1,7 @@
 import { Notification } from "@/Common/notification";
+import { BackendConstants } from "@/Common/backend-constants";
 import { ICreateSongForm } from "@/PageViews/CreateSongForm/CreateSongForm.Model";
+import uploadToCloudinary from "./cloudinary-upload";
 
 type UploadSongPayload = Pick<
   ICreateSongForm,
@@ -7,20 +9,30 @@ type UploadSongPayload = Pick<
 >;
 
 export default async function uploadSong(data: UploadSongPayload) {
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/song`;
-
   if (!data.coverImage || !data.audioUrl) {
     throw new Error("Cover image and audio file are required");
   }
 
-  const formData = new FormData();
-  formData.append("title", data.title);
-  formData.append("artist", data.artist);
-  formData.append("genre", data.genre);
-  formData.append("coverImage", data.coverImage);
-  formData.append("audio", data?.audioUrl);
+  const [audio, cover] = await Promise.all([
+    uploadToCloudinary(data.audioUrl, "songAudio"),
+    uploadToCloudinary(data.coverImage, "songCover"),
+  ]);
 
-  const res = await fetch(url, { method: "POST", body: formData });
+  const res = await fetch(
+    `${BackendConstants.API_BASE}${BackendConstants.SONG.CREATE}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: data.title,
+        artist: data.artist,
+        genre: data.genre,
+        audioUrl: audio.secure_url,
+        coverImage: cover.secure_url,
+        duration: audio.duration,
+      }),
+    },
+  );
 
   if (!res.ok) {
     const errorText = await res.text();

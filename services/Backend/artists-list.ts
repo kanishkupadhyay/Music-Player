@@ -15,8 +15,7 @@ interface ArtistsListResponse {
 }
 
 export async function getArtistsList(): Promise<ArtistsListResponse> {
-  const response = await musicPlayerFetch(
+  return musicPlayerFetch<ArtistsListResponse>(
     `${BackendConstants.SINGER.LIST}?limit=50`,
   );
-  return response;
 }

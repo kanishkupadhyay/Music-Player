@@ -1,0 +1,55 @@
+import { internalServerError, textResponse } from "@/backend/common/api";
+import { connectToDatabase } from "@/backend/common/database";
+import ResultErrorCodes from "@/backend/common/error-codes";
+import StatusCodes from "@/backend/common/status-codes";
+import SongRepository from "@/backend/repositories/song.repository";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  try {
+    const body: unknown = await request.json();
+    if (!isRecord(body)) {
+      return textResponse("Invalid request body.", StatusCodes.BAD_REQUEST);
+    }
+
+    const title = typeof body.title === "string" ? body.title.trim() : "";
+    const artist = typeof body.artist === "string" ? body.artist : "";
+    const audioUrl = typeof body.audioUrl === "string" ? body.audioUrl : "";
+    const coverImage =
+      typeof body.coverImage === "string" ? body.coverImage : "";
+
+    if (!title) {
+      return textResponse(ResultErrorCodes.TitleIsRequired, StatusCodes.BAD_REQUEST);
+    }
+    if (!artist) {
+      return textResponse(ResultErrorCodes.ArtistIsRequired, StatusCodes.BAD_REQUEST);
+    }
+    if (!audioUrl || !coverImage) {
+      return Response.json(
+        { message: "Audio & cover image required" },
+        { status: StatusCodes.BAD_REQUEST },
+      );
+    }
+
+    await connectToDatabase();
+    const song = await new SongRepository().create({
+      title,
+      artist,
+      album: "Test",
+      genre: "test",
+      audioUrl,
+      coverImage,
+      duration:
+        typeof body.duration === "number" ? body.duration : undefined,
+    });
+
+    return Response.json(song, { status: 201 });
+  } catch (error) {
+    return internalServerError(error);
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}

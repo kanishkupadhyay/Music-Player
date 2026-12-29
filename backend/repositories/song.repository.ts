@@ -3,6 +3,11 @@ import { Song } from "../models/song.ts";
 import mongoose from "mongoose";
 import SongLikeRepository from "./song-like.repository.ts";
 
+type SongRecord = {
+  _id: mongoose.Types.ObjectId;
+  [key: string]: unknown;
+};
+
 class SongRepository extends BaseRepository<any> {
   private songLikeRepository: SongLikeRepository;
   constructor() {
@@ -37,16 +42,20 @@ class SongRepository extends BaseRepository<any> {
     const likedSongs = await this.songLikeRepository.model
       .find({
         user: new mongoose.Types.ObjectId(currentUserId),
-        song: { $in: songs.map((s) => s._id) },
+        song: {
+          $in: songs.map((song: { _id: mongoose.Types.ObjectId }) => song._id),
+        },
       })
       .select("song");
 
     const likedSongIds = new Set(
-      likedSongs.map((like) => like.song.toString()),
+      likedSongs.map(
+        (like: { song: mongoose.Types.ObjectId }) => like.song.toString(),
+      ),
     );
 
     // 🔥 Attach isLikedByCurrentUser
-    const updatedSongs = songs.map((song) => ({
+    const updatedSongs = songs.map((song: SongRecord) => ({
       ...song,
       isLikedByCurrentUser: likedSongIds.has(song._id.toString()),
     }));

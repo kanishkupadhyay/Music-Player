@@ -1,4 +1,5 @@
 import { Notification } from "@/Common/notification";
+import { BackendConstants } from "@/Common/backend-constants";
 
 export default async function likeSong({
   userId,
@@ -7,14 +8,16 @@ export default async function likeSong({
   userId: string;
   songId: string;
 }) {
-  const url = `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/song-like`;
   const formData = { userId, songId };
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(formData),
-  });
+  const res = await fetch(
+    `${BackendConstants.API_BASE}${BackendConstants.SONG_LIKE.BY_USER}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    },
+  );
 
   const data = await res.json(); // Parse JSON from server
 
