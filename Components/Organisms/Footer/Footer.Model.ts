@@ -1,1 +1,1 @@
-export interface IFooterProps {};
+export type IFooterProps = object;

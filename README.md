@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) full-stack music app. The frontend and backend now run from a single repository.
 
 ## Getting Started
 
-First, run the development server:
+1. Configure environment variables in `.env`:
+
+```bash
+PORT=3000
+BACKEND_API_BASE_PATH=/api/v1
+NEXT_PUBLIC_BACKEND_API_URL=http://localhost:3000/api/v1
+MONGO_URI=mongodb://localhost:27017/MusicPlayer
+CLOUD_NAME=your_cloudinary_cloud_name
+API_KEY=your_cloudinary_api_key
+API_SECRET=your_cloudinary_api_secret
+JWT_SECRET=your_jwt_secret
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Run the full-stack server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This starts:
+- Next.js frontend
+- Express backend API mounted at `/api/v1`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build and Start
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Backend source is in `backend/`.
+- Single entrypoint is `server.ts`.
+- API routes remain compatible with existing frontend calls:
+  - `/api/v1/user/*`
+  - `/api/v1/singer/*`
+  - `/api/v1/country/*`
+  - `/api/v1/song/*`
+  - `/api/v1/song-like/*`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you are still keeping the old backend folder outside this app, it can now be removed.
