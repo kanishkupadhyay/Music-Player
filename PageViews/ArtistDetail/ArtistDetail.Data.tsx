@@ -7,8 +7,22 @@ interface ISocialLink {
   isVisible?: string | boolean;
 }
 
-// artistDetail type assumed, adjust according to your model
-export const getSocialLinks = (artistDetail: any): ISocialLink[] => [
+export interface IArtistDetailData {
+  _id: string;
+  name: string;
+  profileImage: string;
+  bio?: string;
+  stageName?: string;
+  socialLinks?: {
+    instagram?: { username?: string };
+    facebook?: string;
+    youtube?: string;
+  };
+}
+
+export const getSocialLinks = (
+  artistDetail: IArtistDetailData,
+): ISocialLink[] => [
   {
     icon: <FaInstagram size={30} />,
     isVisible: artistDetail.socialLinks?.instagram?.username,
@@ -17,11 +31,11 @@ export const getSocialLinks = (artistDetail: any): ISocialLink[] => [
   {
     icon: <FaFacebookF size={30} />,
     isVisible: artistDetail.socialLinks?.facebook,
-    url: artistDetail.socialLinks?.facebook,
+    url: artistDetail.socialLinks?.facebook ?? "",
   },
   {
     icon: <FaYoutube size={30} />,
     isVisible: artistDetail.socialLinks?.youtube,
-    url: artistDetail.socialLinks?.youtube,
+    url: artistDetail.socialLinks?.youtube ?? "",
   },
 ];

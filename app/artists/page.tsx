@@ -1,6 +1,8 @@
 import { IArtistTileProps } from "@/Components/Molecules/ArtistTile/ArtistTile.Model";
-import ArtistsList from "@/Pages/ArtistsList/ArtistsList";
+import ArtistsList from "@/PageViews/ArtistsList/ArtistsList";
 import { getArtistsList } from "@/services/Backend/artists-list";
+
+export const dynamic = "force-dynamic";
 
 export default async function page() {
   const artistsData = await getArtistsList();

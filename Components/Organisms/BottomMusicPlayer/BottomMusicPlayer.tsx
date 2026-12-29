@@ -10,8 +10,8 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/solid";
 import Image from "next/image";
-import { RootState } from "@reduxjs/toolkit/query";
 import { pause, play } from "@/store/slice/current-song-slice";
+import { RootState } from "@/store/store";
 
 export default function BottomMusicPlayer() {
   const dispatch = useDispatch();

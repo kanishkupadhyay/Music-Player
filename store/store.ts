@@ -8,3 +8,5 @@ export const store = configureStore({
     currentSong: currentSongReducer,
   },
 });
+
+export type RootState = ReturnType<typeof store.getState>;

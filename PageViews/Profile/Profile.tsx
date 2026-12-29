@@ -3,11 +3,14 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
 
 const musicalNotes = ["🎵", "🎶", "🎼", "🎧", "🎤"];
 
 const UserProfile = () => {
- const userInfo = useSelector((state) => state.auth?.user);
+ const userInfo = useSelector((state: RootState) => state.auth.user);
+
+ if (!userInfo) return null;
 
   return (
     <div className="relative w-full min-h-screen bg-gray-50 overflow-hidden text-gray-900">
@@ -88,7 +91,15 @@ const UserProfile = () => {
   );
 };
 
-const StatBlock = ({ label, value, icon }) => (
+const StatBlock = ({
+  label,
+  value,
+  icon,
+}: {
+  label: string;
+  value: number;
+  icon: string;
+}) => (
   <motion.div whileHover={{ scale: 1.1 }} className="flex flex-col items-center cursor-default">
     <div className="text-4xl mb-1">{icon}</div>
     <p className="text-3xl font-bold">{value}</p>

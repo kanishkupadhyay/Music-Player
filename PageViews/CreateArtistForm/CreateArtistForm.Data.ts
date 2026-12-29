@@ -15,4 +15,4 @@ export const socialLinksFields = [
     value: "facebook",
     type: "url",
   },
-];
+] as const;

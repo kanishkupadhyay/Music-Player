@@ -1,6 +1,25 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-const initialState = {
+export interface AuthUser {
+  _id: string;
+  name?: string;
+  imageUrl?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  playlistsCount?: number;
+  followersCount?: number;
+  followingCount?: number;
+  bio?: string;
+}
+
+interface AuthState {
+  authToken: string | null;
+  user: AuthUser | null;
+  isAuthenticated: boolean;
+}
+
+const initialState: AuthState = {
   authToken: null,
   user: null,
   isAuthenticated: false,
@@ -10,7 +29,10 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    loginSuccess: (state, action) => {
+    loginSuccess: (
+      state,
+      action: PayloadAction<{ user: AuthUser; authToken: string }>,
+    ) => {
       state.user = action.payload.user;
       state.authToken = action.payload.authToken;
       state.isAuthenticated = true;

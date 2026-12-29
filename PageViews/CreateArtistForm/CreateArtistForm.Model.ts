@@ -8,5 +8,5 @@ export interface ICreateArtistForm {
   instaUsername: string;
   youtube: string;
   facebook: string;
-  profileImage: string | null;
+  profileImage: File | null;
 }

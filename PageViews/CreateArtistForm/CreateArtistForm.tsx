@@ -6,6 +6,7 @@ import Input from "@/Components/Atoms/Input/Input";
 import Breadcrumb from "@/Components/Molecules/BreadCrumb/BreadCrumb";
 import { getCountryList } from "@/services/Backend/get-country-list";
 import SelectDropdown from "@/Components/Molecules/SelectDropdown/SelectDropdown";
+import { ISelectDropdownOption } from "@/Components/Molecules/SelectDropdown/SelectDropdown.Model";
 import { socialLinksFields } from "./CreateArtistForm.Data";
 import ImageUploader from "@/Components/Organisms/ImageUploader/ImageUploader";
 import { Notification } from "@/Common/notification";
@@ -28,7 +29,9 @@ const initialFormData: ICreateArtistForm = {
 
 const CreateArtistForm = () => {
   const [formData, setFormData] = useState<ICreateArtistForm>(initialFormData);
-  const [countryOptions, setCountryOptions] = useState([]);
+  const [countryOptions, setCountryOptions] = useState<ISelectDropdownOption[]>(
+    [],
+  );
   const [enableErrors, setEnableErrors] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
@@ -96,7 +99,10 @@ const CreateArtistForm = () => {
   };
 
   const validateForm = () => {
-    const errorMapping = [
+    const errorMapping: {
+      fieldName: keyof typeof formData;
+      errorMsg: string;
+    }[] = [
       {
         fieldName: "profileImage",
         errorMsg: "Profile image is required",
@@ -138,7 +144,7 @@ const CreateArtistForm = () => {
           {/* Left: Profile Image */}
           <ImageUploader
             hasError={enableErrors && Boolean(!formData.profileImage)}
-            selectedImage={formData.profileImage}
+            selectedImage={null}
             placeholder="Upload artist photo"
             onChange={(event) => handleImageChange(event)}
           />
@@ -226,7 +232,8 @@ const CreateArtistForm = () => {
                       key={`${item.placeholder}-${index}`}
                       placeholder={item.placeholder}
                       hasError={
-                        item?.errorConfig &&
+                        "errorConfig" in item &&
+                        item.errorConfig &&
                         enableErrors &&
                         Boolean(!formData[item.value])
                       }

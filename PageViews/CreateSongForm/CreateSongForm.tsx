@@ -47,10 +47,7 @@ const CreateSongForm = ({ artists }: ICreateSongProps) => {
       return;
     }
     try {
-      await uploadSong({
-        ...formData,
-        genres: formData.genre.split(",").map((g) => g.trim()),
-      });
+      await uploadSong(formData);
 
       await new Promise((resolve) => setTimeout(resolve, 1000)); // optional delay
       router.push(`/${Routes.Artists}`);
@@ -60,7 +57,10 @@ const CreateSongForm = ({ artists }: ICreateSongProps) => {
   };
 
   const validateForm = () => {
-    const errorMapping = [
+    const errorMapping: {
+      fieldName: keyof typeof formData;
+      errorMsg: string;
+    }[] = [
       {
         fieldName: "title",
         errorMsg: "Title is required",
@@ -102,7 +102,7 @@ const CreateSongForm = ({ artists }: ICreateSongProps) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Left: Cover Image */}
           <ImageUploader
-            selectedImage={formData.coverImage}
+            selectedImage={null}
             placeholder="Upload cover image"
             hasError={enableErrors && !formData.coverImage}
             onChange={(file) => handleChange("coverImage", file)}

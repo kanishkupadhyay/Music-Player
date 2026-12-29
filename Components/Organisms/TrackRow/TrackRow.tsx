@@ -26,6 +26,8 @@ const TrackRow = ({
   const dispatch = useDispatch();
 
   const handleSongClick = () => {
+    if (!audioUrl) return;
+
     dispatch(
       setSong({
         _id: index.toString(),

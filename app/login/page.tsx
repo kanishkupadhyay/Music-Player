@@ -1,4 +1,4 @@
-import Login from "@/Pages/Login/Login";
+import Login from "@/PageViews/Login/Login";
 
 export default async function page() {
   return (

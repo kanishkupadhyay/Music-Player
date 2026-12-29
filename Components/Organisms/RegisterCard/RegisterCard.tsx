@@ -6,6 +6,7 @@ import ImageUploader from "../ImageUploader/ImageUploader";
 import { useEffect, useState } from "react";
 import { handleFieldChange } from "@/Common/utils";
 import SelectDropdown from "@/Components/Molecules/SelectDropdown/SelectDropdown";
+import { ISelectDropdownOption } from "@/Components/Molecules/SelectDropdown/SelectDropdown.Model";
 import { getCountryList } from "@/services/Backend/get-country-list";
 import { Notification } from "../../../Common/notification";
 import EmailInput from "@/Components/Molecules/EmailInput/EmailInput";
@@ -31,7 +32,9 @@ const RegisterCard = ({ onSwitch }: { onSwitch: () => void }) => {
     countryCode: "6975ac43ea90d52390b0c210",
     phone: "",
   });
-  const [countryOptions, setCountryOptions] = useState([]);
+  const [countryOptions, setCountryOptions] = useState<ISelectDropdownOption[]>(
+    [],
+  );
   const [enableErrors, setEnableErrors] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [triggerEmailInternalError, setTriggerEmailInternalError] =
@@ -71,7 +74,12 @@ const RegisterCard = ({ onSwitch }: { onSwitch: () => void }) => {
       const country = countryOptions.find(
         (country) => country.id === formData.countryCode,
       );
-      await registerUser({ ...formData, countryCode: country?.dialCode });
+      if (!country?.dialCode) {
+        Notification.error("Please select a country code.");
+        return;
+      }
+
+      await registerUser({ ...formData, countryCode: country.dialCode });
 
       await new Promise((resolve) => setTimeout(resolve, 1000)); // optional delay
       onSwitch();
@@ -85,7 +93,10 @@ const RegisterCard = ({ onSwitch }: { onSwitch: () => void }) => {
   };
 
   const validateForm = () => {
-    const errorMapping = [
+    const errorMapping: {
+      fieldName: keyof typeof formData;
+      errorMsg: string;
+    }[] = [
       {
         fieldName: "firstName",
         errorMsg: "First name is required",
@@ -148,7 +159,7 @@ const RegisterCard = ({ onSwitch }: { onSwitch: () => void }) => {
       <div className="space-y-4">
         <ImageUploader
           onChange={handleImageChange}
-          selectedImage={formData.imageUrl}
+          selectedImage={null}
           placeholder="Upload your picture"
         />
         {/* Name */}

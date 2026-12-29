@@ -1,7 +1,9 @@
-export const handleFieldChange = (
+import type { Dispatch, SetStateAction } from "react";
+
+export const handleFieldChange = <T extends object, K extends keyof T>(
   key: string,
-  value: string | File | null,
-  setFormData: (e) => void,
+  value: T[K],
+  setFormData: Dispatch<SetStateAction<T>>,
 ) => {
   setFormData((e) => ({
     ...e,

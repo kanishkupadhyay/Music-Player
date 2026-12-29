@@ -1,7 +1,29 @@
 import { Notification } from "@/Common/notification";
+import { ICreateArtistForm } from "@/PageViews/CreateArtistForm/CreateArtistForm.Model";
 
-export default async function createArtist(data, token: string) {
+interface CreateArtistPayload
+  extends Omit<
+    ICreateArtistForm,
+    "genres" | "instaUsername" | "youtube" | "facebook"
+  > {
+  createdBy: string;
+  genres: string[];
+  socialLinks: {
+    instagram: { username: string; followersCount: number };
+    facebook: string;
+    youtube: string;
+  };
+}
+
+export default async function createArtist(
+  data: CreateArtistPayload,
+  token: string,
+) {
   const url = `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/singer`
+
+  if (!data.profileImage) {
+    throw new Error("Profile image is required");
+  }
 
   const formData = new FormData();
   formData.append("name", data.name);

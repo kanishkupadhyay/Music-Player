@@ -4,8 +4,8 @@ export interface ITrackRowProps {
   artist: string;
   duration: string;
   cover: string;
-  audioUrl: string;
+  audioUrl?: string;
   liked?: boolean;
   onHeartClicked?: () => void;
-  likesCount: number;
+  likesCount?: number;
 }

@@ -4,18 +4,40 @@ import TrackRow from "../TrackRow/TrackRow";
 import { useSelector } from "react-redux";
 import likeSong from "@/services/Backend/like-song";
 import { useEffect, useState } from "react";
+import { RootState } from "@/store/store";
+import { Notification } from "@/Common/notification";
 
-const MusicDetail = ({ songs, artistName }) => {
-  const userId = useSelector((state) => state.auth?.user?._id);
+interface ArtistSong {
+  _id: string;
+  title: string;
+  duration?: number;
+  coverImage?: string;
+  audioUrl: string;
+  likesCount?: number;
+  isLikedByCurrentUser?: boolean;
+}
 
-  const [songList, setSongList] = useState(songs);
+interface MusicDetailProps {
+  songs?: ArtistSong[];
+  artistName: string;
+}
+
+const MusicDetail = ({ songs, artistName }: MusicDetailProps) => {
+  const userId = useSelector((state: RootState) => state.auth.user?._id);
+
+  const [songList, setSongList] = useState<ArtistSong[]>(songs ?? []);
 
   useEffect(()=> {
     console.log('songList', songList);
   }, [songList])
 
   const handleLikeOrUnlikeSong = async (songId: string) => {
-    let previousState: any;
+    if (!userId) {
+      Notification.error("Please log in to like songs.");
+      return;
+    }
+
+    let previousState: ArtistSong | undefined;
 
     setSongList((prev) =>
       prev.map((song) => {
@@ -42,7 +64,9 @@ const MusicDetail = ({ songs, artistName }) => {
       console.error("Failed to like/unlike song", err);
 
       setSongList((prev) =>
-        prev.map((song) => (song._id === songId ? previousState : song)),
+        prev.map((song) =>
+          song._id === songId && previousState ? previousState : song,
+        ),
       );
     }
   };
@@ -54,11 +78,11 @@ const MusicDetail = ({ songs, artistName }) => {
         index={index}
         title={song.title}
         artist={artistName}
-        duration={formatDuration(song.duration)}
-        cover={song.coverImage}
-        likesCount={song.likesCount}
+        duration={formatDuration(song.duration ?? 0)}
+        cover={song.coverImage ?? "/default-cover.jpg"}
+        likesCount={song.likesCount ?? 0}
         audioUrl={song.audioUrl}
-        liked={song.isLikedByCurrentUser}
+        liked={song.isLikedByCurrentUser ?? false}
         onHeartClicked={() => handleLikeOrUnlikeSong(song._id)}
       />
     );

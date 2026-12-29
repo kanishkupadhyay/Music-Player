@@ -41,7 +41,10 @@ const RegisterCard = ({ onSwitch }: { onSwitch: () => void }) => {
   };
 
   const validateForm = () => {
-    const errorMapping = [
+    const errorMapping: {
+      fieldName: keyof typeof formData;
+      errorMsg: string;
+    }[] = [
       {
         fieldName: "email",
         errorMsg: "Email is required",

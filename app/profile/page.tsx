@@ -1,4 +1,4 @@
-import UserProfile from "@/Pages/Profile/Profile";
+import UserProfile from "@/PageViews/Profile/Profile";
 
 export default async function page() {
   return <UserProfile/>;

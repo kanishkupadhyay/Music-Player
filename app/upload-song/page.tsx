@@ -1,5 +1,7 @@
-import CreateSongForm from "@/Pages/CreateSongForm/CreateSongForm";
+import CreateSongForm from "@/PageViews/CreateSongForm/CreateSongForm";
 import { getArtistsList } from "@/services/Backend/artists-list";
+
+export const dynamic = "force-dynamic";
 
 export default async function page() {
   const artistsData = await getArtistsList();

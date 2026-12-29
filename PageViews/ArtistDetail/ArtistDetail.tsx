@@ -1,12 +1,19 @@
 import LinkButton from "@/Components/Atoms/LinkButton/LinkButton";
 import Avatar from "@/Components/Molecules/Avatar/Avatar";
 import Breadcrumb from "@/Components/Molecules/BreadCrumb/BreadCrumb";
-import { getSocialLinks } from "./ArtistDetail.Data";
+import {
+  getSocialLinks,
+  IArtistDetailData,
+} from "./ArtistDetail.Data";
 import { getSongsByArtist } from "@/services/Backend/get-songs-by-singer";
 import MusicDetail from "@/Components/Organisms/MusicDetail/MusicDetail";
 import { cookies } from "next/headers";
 
-const ArtistDetail = async ({ artistDetail }) => {
+const ArtistDetail = async ({
+  artistDetail,
+}: {
+  artistDetail: IArtistDetailData;
+}) => {
   const socialLinks = getSocialLinks(artistDetail);
   const cookieStore = await cookies();
   const authToken = cookieStore.get("authToken")?.value ?? "";

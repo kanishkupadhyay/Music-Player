@@ -7,7 +7,7 @@ interface Song {
   artist: string;
   audioUrl: string;
   coverImage?: string;
-  duration?: string;
+  duration?: string | number;
 }
 
 interface CurrentSongState {

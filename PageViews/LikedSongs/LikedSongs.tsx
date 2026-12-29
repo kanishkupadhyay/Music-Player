@@ -2,17 +2,22 @@
 import { useEffect, useState } from "react";
 import SongCard from "@/Components/Molecules/SongCard/SongCard";
 import Breadcrumb from "@/Components/Molecules/BreadCrumb/BreadCrumb";
-import { getLikedSongsByUserId } from "@/services/Backend/get-liked-song";
+import {
+  getLikedSongsByUserId,
+  IMyLikedSong,
+} from "@/services/Backend/get-liked-song";
 import { useDispatch, useSelector } from "react-redux";
 import SongCardSkeleton from "./Dependencies/SongCardSkeletonLoaderShell/SongCardSkeletonLoaderShell";
 import likeSong from "@/services/Backend/like-song";
 import { pause, setSong } from "@/store/slice/current-song-slice";
+import { RootState } from "@/store/store";
+import { Notification } from "@/Common/notification";
 
 const LikedSongs = () => {
-  const [likedSongs, setLikedSongs] = useState<any[]>([]);
+  const [likedSongs, setLikedSongs] = useState<IMyLikedSong[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalLikedSongsCount, setTotalLikedSongsCount] = useState<number>(0);
-  const userId = useSelector((state) => state?.auth?.user?._id);
+  const userId = useSelector((state: RootState) => state.auth.user?._id);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -20,6 +25,11 @@ const LikedSongs = () => {
   }, []);
 
   const fetchLikedSongs = async () => {
+    if (!userId) {
+      setLoading(false);
+      return;
+    }
+
     try {
       const response = await getLikedSongsByUserId(userId);
       setLikedSongs(response.data);
@@ -36,17 +46,22 @@ const LikedSongs = () => {
     songId: string,
   ): Promise<void> => {
     event.stopPropagation();
+    if (!userId) {
+      Notification.error("Please log in to update liked songs.");
+      return;
+    }
+
     setTotalLikedSongsCount((count) => count - 1);
     setLikedSongs((songs) => songs.filter((item) => item?.song._id !== songId));
     await likeSong({ userId, songId });
   };
 
-  const handlePlaySong = (song): void => {
+  const handlePlaySong = (song: IMyLikedSong["song"]): void => {
     dispatch(
       setSong({
         _id: song._id, // agar backend se id aa rahi ho to use karo
         title: song?.title,
-        artist: song.artist?.name,
+        artist: song.artist?.name ?? "",
         audioUrl: song.audioUrl,
         coverImage: song?.coverImage,
         duration: song?.duration,
@@ -86,8 +101,8 @@ const LikedSongs = () => {
                   <SongCard
                     key={item._id}
                     title={item.song.title}
-                    artist={item.song.artist?.name}
-                    image={item.song?.coverImage}
+                    artist={item.song.artist?.name ?? ""}
+                    image={item.song.coverImage ?? "/default-cover.jpg"}
                     showTopHeartIcon={true}
                     onPlaySong={() => handlePlaySong(item?.song)}
                     onPauseSong={handlePauseSong}
