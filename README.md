@@ -11,6 +11,7 @@ CLOUD_NAME=your_cloudinary_cloud_name
 API_KEY=your_cloudinary_api_key
 API_SECRET=your_cloudinary_api_secret
 JWT_SECRET=your_jwt_secret
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
 
 2. Install dependencies:

@@ -13,6 +13,7 @@ export interface IArtistDetailData {
   profileImage: string;
   bio?: string;
   stageName?: string;
+  genres?: string[];
   socialLinks?: {
     instagram?: { username?: string };
     facebook?: string;
