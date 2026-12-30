@@ -3,7 +3,7 @@ import NextTopLoader from "nextjs-toploader";
 const TopLoader = () => {
   return (
     <NextTopLoader
-      color="#3a3a70"
+      color="#ff0b25"
       initialPosition={0.08}
       crawlSpeed={200}
       height={3}
@@ -11,7 +11,7 @@ const TopLoader = () => {
       showSpinner={false}
       easing="ease"
       speed={200}
-      shadow="0 0 10px #3a3a70,0 0 5px #3a3a70"
+      shadow="0 0 10px #ff0b25,0 0 5px #ff0b25"
     />
   );
 };
