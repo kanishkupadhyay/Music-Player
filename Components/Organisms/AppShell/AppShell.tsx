@@ -34,11 +34,11 @@ export default function AppShell({
 
           <TopLoader />
 
-          <main className="flex-1 overflow-auto">
-            {children}
-            <Toaster position="top-center" reverseOrder={false} />
+          <main className="flex min-h-0 flex-1 flex-col overflow-auto">
+            <div className="flex-1">{children}</div>
             <Footer />
           </main>
+          <Toaster position="top-center" reverseOrder={false} />
         </div>
 
         <BottomMusicPlayer />

@@ -12,6 +12,17 @@ import SongRepository from "@/backend/repositories/song.repository";
 
 export const runtime = "nodejs";
 
+export async function GET(request: Request) {
+  try {
+    const query = Object.fromEntries(new URL(request.url).searchParams);
+    await connectToDatabase();
+    const songs = await new SongRepository().getBrowseSongs(query);
+    return Response.json(songs);
+  } catch (error) {
+    return internalServerError(error);
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const user = getAuthenticatedUser(request);

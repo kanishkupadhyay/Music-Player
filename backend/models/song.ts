@@ -10,7 +10,7 @@ const songSchema = new mongoose.Schema(
 
     artist: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Artist",
+      ref: "Singer",
       required: true,
     },
 
