@@ -17,7 +17,6 @@ import { recordRecentlyPlayedSong } from "@/services/RecentlyPlayed/recently-pla
 export default function BottomMusicPlayer() {
   const dispatch = useDispatch();
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
 
   // Redux state
   const { song, isPlaying } = useSelector(
@@ -26,9 +25,11 @@ export default function BottomMusicPlayer() {
   const userId = useSelector((state: RootState) => state.auth.user?._id);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isBottomPlayerOpen, setIsBottomPlayerOpen] = useState(false);
   const [progress, setProgress] = useState(0); // seconds
+  const [duration, setDuration] = useState(0);
   const lastTrackedSongRef = useRef<typeof song>(null);
+  const [dismissedSong, setDismissedSong] = useState<typeof song>(null);
+  const isBottomPlayerOpen = Boolean(song && song !== dismissedSong);
 
   useEffect(() => {
     if (!song) {
@@ -52,29 +53,43 @@ export default function BottomMusicPlayer() {
     if (song) {
       if (!audioRef.current) {
         audioRef.current = new Audio(song.audioUrl);
-      } else {
-        audioRef.current.src = song.audioUrl;
       }
-      audioRef.current.play();
-      setIsBottomPlayerOpen(true);
+      const audio = audioRef.current;
+
+      const handleLoadStart = () => {
+        setProgress(0);
+        setDuration(0);
+      };
 
       const handleTimeUpdate = () => {
-        if (audioRef.current) setProgress(audioRef.current.currentTime);
+        setProgress(audio.currentTime);
+      };
+
+      const handleDurationChange = () => {
+        setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
       };
 
       const handleEnded = () => {
         dispatch(pause());
       };
 
-      audioRef.current.addEventListener("timeupdate", handleTimeUpdate);
-      audioRef.current.addEventListener("ended", handleEnded);
+      audio.addEventListener("timeupdate", handleTimeUpdate);
+      audio.addEventListener("loadstart", handleLoadStart);
+      audio.addEventListener("loadedmetadata", handleDurationChange);
+      audio.addEventListener("durationchange", handleDurationChange);
+      audio.addEventListener("ended", handleEnded);
+      audio.src = song.audioUrl;
+      audio.load();
+      audio.play();
 
       return () => {
-        audioRef.current?.removeEventListener("timeupdate", handleTimeUpdate);
-        audioRef.current?.removeEventListener("ended", handleEnded);
+        audio.removeEventListener("timeupdate", handleTimeUpdate);
+        audio.removeEventListener("loadstart", handleLoadStart);
+        audio.removeEventListener("loadedmetadata", handleDurationChange);
+        audio.removeEventListener("durationchange", handleDurationChange);
+        audio.removeEventListener("ended", handleEnded);
       };
     } else {
-      setIsBottomPlayerOpen(false);
       audioRef.current?.pause();
       audioRef.current = null;
     }
@@ -100,18 +115,13 @@ export default function BottomMusicPlayer() {
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
-  // Seek on progress bar click
-  const onProgressBarClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!audioRef.current || !progressBarRef.current) return;
+  const seekTo = (time: number) => {
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(time) || duration <= 0) return;
 
-    const rect = progressBarRef.current.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const width = rect.width;
-
-    const newTime = (clickX / width) * (audioRef.current.duration || 0);
-    audioRef.current.currentTime = newTime;
-    setProgress(newTime);
+    const nextTime = Math.min(Math.max(time, 0), duration);
+    audio.currentTime = nextTime;
+    setProgress(nextTime);
   };
 
   return (
@@ -161,21 +171,18 @@ export default function BottomMusicPlayer() {
             {/* Progress */}
             <div className="flex items-center gap-3 w-[80%] mt-6 text-xs text-gray-400">
               <span>{formatTime(progress)}</span>
-              <div
-                ref={progressBarRef}
-                onClick={onProgressBarClick}
-                className="relative w-full h-1 bg-gray-300 rounded cursor-pointer"
-              >
-                <div
-                  className="absolute h-1 bg-black rounded"
-                  style={{
-                    width: audioRef.current
-                      ? `${(progress / (audioRef.current.duration || 1)) * 100}%`
-                      : "0%",
-                  }}
-                />
-              </div>
-              <span>{formatTime(audioRef.current?.duration || 0)}</span>
+              <input
+                type="range"
+                aria-label="Seek song"
+                min={0}
+                max={duration}
+                step={0.1}
+                value={Math.min(progress, duration)}
+                disabled={duration <= 0}
+                onChange={(event) => seekTo(event.currentTarget.valueAsNumber)}
+                className="h-1 w-full cursor-pointer accent-indigo-600 disabled:cursor-not-allowed"
+              />
+              <span>{formatTime(duration)}</span>
             </div>
 
             {/* Controls */}
@@ -251,28 +258,29 @@ export default function BottomMusicPlayer() {
 
               <div className="flex items-center gap-2 w-full text-xs text-gray-400">
                 <span>{formatTime(progress)}</span>
-                <div
-                  ref={progressBarRef}
-                  onClick={onProgressBarClick}
-                  className="relative w-full h-1 bg-gray-300 rounded cursor-pointer"
-                >
-                  <div
-                    className="absolute h-1 bg-black rounded"
-                    style={{
-                      width: audioRef.current
-                        ? `${(progress / (audioRef.current.duration || 1)) * 100}%`
-                        : "0%",
-                    }}
-                  />
-                </div>
-                <span>{formatTime(audioRef.current?.duration || 0)}</span>
+                <input
+                  type="range"
+                  aria-label="Seek song"
+                  min={0}
+                  max={duration}
+                  step={0.1}
+                  value={Math.min(progress, duration)}
+                  disabled={duration <= 0}
+                  onChange={(event) => {
+                    event.stopPropagation();
+                    seekTo(event.currentTarget.valueAsNumber);
+                  }}
+                  onClick={(event) => event.stopPropagation()}
+                  className="h-1 w-full cursor-pointer accent-indigo-600 disabled:cursor-not-allowed"
+                />
+                <span>{formatTime(duration)}</span>
               </div>
             </div>
 
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                setIsBottomPlayerOpen(false);
+                setDismissedSong(song);
                 dispatch(pause());
               }}
             >
