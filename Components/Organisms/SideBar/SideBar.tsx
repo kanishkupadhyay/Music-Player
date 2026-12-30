@@ -9,9 +9,10 @@ import Link from "next/link";
 import { Music2, User } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import ToggleTheme from "@/Components/Molecules/ToggleTheme/ToggleTheme";
+import ConfirmDialog from "@/Components/Molecules/ConfirmDialog/ConfirmDialog";
 import { logout } from "@/store/slice/auth-slice";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 interface Props {
   isOpen: boolean;
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
+  const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
   const state = useSelector((state: any) => state.auth);
   const dispatch = useDispatch();
   const router = useRouter();
@@ -104,7 +106,7 @@ const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
               />
 
               <button
-                onClick={handleLogout}
+                onClick={() => setIsLogoutDialogOpen(true)}
                 className="mt-1 mb-2 w-full rounded-md bg-red-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-red-600"
               >
                 Logout
@@ -140,6 +142,14 @@ const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
           </>
         )}
       </aside>
+      {isLogoutDialogOpen && (
+        <ConfirmDialog
+          title="Log out?"
+          message="Do you really want to log out?"
+          onCancel={() => setIsLogoutDialogOpen(false)}
+          onConfirm={handleLogout}
+        />
+      )}
     </>
   );
 };
