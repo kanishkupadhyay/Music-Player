@@ -1,13 +1,42 @@
 .profile-card-container {
-  @keyframes gradient {
+  .profile-avatar {
+    isolation: isolate;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset: -3px;
+      z-index: 0;
+      border: 2px solid rgb(99 102 241 / 45%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+      animation: profile-music-pulse 1.8s ease-out infinite;
+    }
+
+    &::after {
+      border-color: rgb(14 165 233 / 45%);
+      animation-delay: 0.9s;
+    }
+  }
+
+  @keyframes profile-music-pulse {
     0% {
-      background-position: 0% 50%;
+      transform: scale(1);
+      opacity: 0.8;
     }
-    50% {
-      background-position: 100% 50%;
-    }
+
+    75%,
     100% {
-      background-position: 0% 50%;
+      transform: scale(1.38);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .profile-avatar::before,
+    .profile-avatar::after {
+      animation: none;
     }
   }
 }

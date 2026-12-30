@@ -6,15 +6,14 @@ import Link from "next/link";
 const ProfileCard: React.FC<IProfileCardProps> = ({ image, name, email }) => {
   return (
     <section className="profile-card-container flex flex-col items-center pt-8 pb-6 px-4">
-      <Link href="/profile" className="relative">
-        {/* Outer circle background */}
-        <div className="w-24 h-24 rounded-full bg-gradient-to-r from-blue-400 via-green-400 to-yellow-400 bg-[length:200%_200%] animate-[gradient_4s_ease_infinite] flex items-center justify-center shadow-md">
+      <Link href="/profile" className="profile-avatar relative block h-24 w-24">
+        <div className="relative z-10 h-full w-full overflow-hidden rounded-full shadow-md ring-2 ring-white">
           <Image
             src={image}
             alt={name}
-            width={80}
-            height={80}
-            className="rounded-full border-4 border-white"
+            width={96}
+            height={96}
+            className="h-full w-full rounded-full object-cover"
           />
         </div>
       </Link>
