@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { getPublicLinks, getUserLinks } from "./SideBar.Data";
 import { IIconWithLinkProps } from "@/Components/Atoms/IconWithLink/IconWithLink.Model";
 import Link from "next/link";
-import { User } from "lucide-react";
+import { Music2, User } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import ToggleTheme from "@/Components/Molecules/ToggleTheme/ToggleTheme";
 import { logout } from "@/store/slice/auth-slice";
@@ -79,6 +79,19 @@ const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
             ✕
           </button>
         </div>
+
+        <Link
+          href="/"
+          aria-label="KanishkMusic home"
+          className="flex items-center gap-2 px-5 py-4 text-base font-semibold tracking-tight text-gray-900"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff0b25] text-white shadow-[0_8px_24px_rgba(255,11,37,0.25)]">
+            <Music2 size={16} strokeWidth={2.5} />
+          </span>
+          <span>
+            Kanishk<span className="text-[#ff0b25]">Music</span>
+          </span>
+        </Link>
 
         {/* Profile + Actions */}
         <div className="px-5 py-4 border-b border-gray-200">
