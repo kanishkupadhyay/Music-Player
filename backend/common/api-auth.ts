@@ -1,4 +1,6 @@
 import jwt from "jsonwebtoken";
+import { connectToDatabase } from "./database.ts";
+import { User } from "../models/user.ts";
 
 export interface AuthenticatedUser {
   userId: string;
@@ -42,4 +44,17 @@ export function unauthorizedResponse(): Response {
     status: 401,
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
+}
+
+export function forbiddenResponse(): Response {
+  return new Response("You do not have permission to perform this action", {
+    status: 403,
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+
+export async function isAdminUser(userId: string): Promise<boolean> {
+  await connectToDatabase();
+  const user = await User.findById(userId).select("isAdmin").lean();
+  return user?.isAdmin === true;
 }

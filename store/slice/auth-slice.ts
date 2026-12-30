@@ -7,6 +7,7 @@ export interface AuthUser {
   firstName?: string;
   lastName?: string;
   email?: string;
+  isAdmin?: boolean;
   playlistsCount?: number;
   followersCount?: number;
   followingCount?: number;

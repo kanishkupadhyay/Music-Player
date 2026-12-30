@@ -1,4 +1,10 @@
 import { internalServerError } from "@/backend/common/api";
+import {
+  forbiddenResponse,
+  getAuthenticatedUser,
+  isAdminUser,
+  unauthorizedResponse,
+} from "@/backend/common/api-auth";
 import cloudinary from "@/backend/cloudinary/cloudinary";
 
 export const runtime = "nodejs";
@@ -21,6 +27,16 @@ export async function POST(request: Request) {
       !Object.hasOwn(uploadConfigurations, body.kind)
     ) {
       return Response.json({ message: "Invalid upload kind." }, { status: 400 });
+    }
+
+    if (body.kind !== "userImage") {
+      const user = getAuthenticatedUser(request);
+      if (!user) {
+        return unauthorizedResponse();
+      }
+      if (!(await isAdminUser(user.userId))) {
+        return forbiddenResponse();
+      }
     }
 
     const { folder, resourceType } =

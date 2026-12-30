@@ -5,6 +5,7 @@ import ResultErrorCodes from "@/backend/common/error-codes";
 import StatusCodes from "@/backend/common/status-codes";
 import CountryRepository from "@/backend/repositories/country.repository";
 import UserRepository from "@/backend/repositories/user.repository";
+import seedAdmin from "@/backend/seeder/admin.seeder";
 
 export const runtime = "nodejs";
 
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
       phone,
       ...(imageUrl ? { imageUrl } : {}),
     });
+    await seedAdmin();
 
     return textResponse("User registered Successfully!!");
   } catch (error) {

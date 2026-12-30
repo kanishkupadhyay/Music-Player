@@ -40,7 +40,11 @@ export async function POST(request: Request) {
     }
 
     const token = jwt.sign(
-      { userId: user._id, email: user.email },
+      {
+        userId: user._id,
+        email: user.email,
+        isAdmin: user.isAdmin === true,
+      },
       secret,
       { expiresIn: "1d" },
     );

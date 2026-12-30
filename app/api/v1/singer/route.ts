@@ -1,6 +1,8 @@
 import { internalServerError, textResponse } from "@/backend/common/api";
 import {
+  forbiddenResponse,
   getAuthenticatedUser,
+  isAdminUser,
   unauthorizedResponse,
 } from "@/backend/common/api-auth";
 import { connectToDatabase } from "@/backend/common/database";
@@ -24,8 +26,12 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    if (!getAuthenticatedUser(request)) {
+    const user = getAuthenticatedUser(request);
+    if (!user) {
       return unauthorizedResponse();
+    }
+    if (!(await isAdminUser(user.userId))) {
+      return forbiddenResponse();
     }
 
     const body: unknown = await request.json();

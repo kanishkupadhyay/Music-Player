@@ -1,4 +1,10 @@
 import { internalServerError, textResponse } from "@/backend/common/api";
+import {
+  forbiddenResponse,
+  getAuthenticatedUser,
+  isAdminUser,
+  unauthorizedResponse,
+} from "@/backend/common/api-auth";
 import { connectToDatabase } from "@/backend/common/database";
 import ResultErrorCodes from "@/backend/common/error-codes";
 import StatusCodes from "@/backend/common/status-codes";
@@ -8,6 +14,14 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
+    const user = getAuthenticatedUser(request);
+    if (!user) {
+      return unauthorizedResponse();
+    }
+    if (!(await isAdminUser(user.userId))) {
+      return forbiddenResponse();
+    }
+
     const body: unknown = await request.json();
     if (!isRecord(body)) {
       return textResponse("Invalid request body.", StatusCodes.BAD_REQUEST);

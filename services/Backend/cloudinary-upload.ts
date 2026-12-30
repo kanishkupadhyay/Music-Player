@@ -24,9 +24,19 @@ export default async function uploadToCloudinary(
   file: File,
   kind: CloudinaryUploadKind,
 ): Promise<CloudinaryUploadResult> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (kind !== "userImage") {
+    const token = localStorage.getItem("authToken");
+    if (token) {
+      headers.authorization = `Bearer ${token}`;
+    }
+  }
+
   const signatureResponse = await fetch("/api/v1/uploads/signature", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({ kind }),
   });
 

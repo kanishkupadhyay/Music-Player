@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import seedCountries from "../seeder/country.seeder.ts";
+import seedAdmin from "../seeder/admin.seeder.ts";
 
 type MongooseCache = {
   connection: typeof mongoose | null;
@@ -37,10 +38,12 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   }
 
   if (!cached.seedPromise) {
-    cached.seedPromise = seedCountries().catch((error: unknown) => {
-      cached.seedPromise = null;
-      throw error;
-    });
+    cached.seedPromise = Promise.all([seedCountries(), seedAdmin()])
+      .then(() => undefined)
+      .catch((error: unknown) => {
+        cached.seedPromise = null;
+        throw error;
+      });
   }
 
   await cached.seedPromise;

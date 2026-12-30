@@ -17,12 +17,16 @@ export default async function uploadSong(data: UploadSongPayload) {
     uploadToCloudinary(data.audioUrl, "songAudio"),
     uploadToCloudinary(data.coverImage, "songCover"),
   ]);
+  const token = localStorage.getItem("authToken");
 
   const res = await fetch(
     `${BackendConstants.API_BASE}${BackendConstants.SONG.CREATE}`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify({
         title: data.title,
         artist: data.artist,

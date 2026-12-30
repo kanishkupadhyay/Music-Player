@@ -27,7 +27,7 @@ const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
   const firstRoute = pathname?.split("/")[1];
 
   const publicLinks = getPublicLinks(firstRoute ?? "");
-  const userLinks = getUserLinks(firstRoute ?? "");
+  const userLinks = getUserLinks(firstRoute ?? "", state?.user?.isAdmin === true);
 
   // Close sidebar automatically on route change (mobile)
   useEffect(() => {

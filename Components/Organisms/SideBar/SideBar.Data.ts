@@ -29,31 +29,35 @@ export const getPublicLinks = (firstRoute: string): IIconWithLinkProps[] => [
   },
 ];
 
-export const getUserLinks = (firstRoute: string): IIconWithLinkProps[] => [
-  {
-    icon: Icons.RecentlyPlayed,
-    text: "Recently Played",
-    url: "/recently-played",
-    isSelected: firstRoute === Routes.RecentlyPlayed,
-  },
-  {
-    icon: Icons.File,
-    text: "Liked Songs",
-    url: "/liked-songs",
-    isSelected: firstRoute === Routes.LikedSongs,
-  },
-  {
-    icon: Icons.Artist,
-    text: "Create Artist",
-    url: "/create-artist",
-    isProtected: true,
-    isSelected: firstRoute === Routes.CreateArtist,
-  },
-  {
-    icon: Icons.Upload,
-    text: "Upload Song",
-    url: "/upload-song",
-    isProtected: true,
-    isSelected: firstRoute === Routes.UploadSong,
-  },
-];
+export const getUserLinks = (
+  firstRoute: string,
+  isAdmin = false,
+): IIconWithLinkProps[] =>
+  [
+    {
+      icon: Icons.RecentlyPlayed,
+      text: "Recently Played",
+      url: "/recently-played",
+      isSelected: firstRoute === Routes.RecentlyPlayed,
+    },
+    {
+      icon: Icons.File,
+      text: "Liked Songs",
+      url: "/liked-songs",
+      isSelected: firstRoute === Routes.LikedSongs,
+    },
+    {
+      icon: Icons.Artist,
+      text: "Create Artist",
+      url: "/create-artist",
+      isProtected: true,
+      isSelected: firstRoute === Routes.CreateArtist,
+    },
+    {
+      icon: Icons.Upload,
+      text: "Upload Song",
+      url: "/upload-song",
+      isProtected: true,
+      isSelected: firstRoute === Routes.UploadSong,
+    },
+  ].filter((link) => !link.isProtected || isAdmin);
