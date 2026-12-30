@@ -1,7 +1,7 @@
 // store/slices/currentSongSlice.ts
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-interface Song {
+export interface CurrentSong {
   _id: string;
   title: string;
   artist: string;
@@ -11,7 +11,7 @@ interface Song {
 }
 
 interface CurrentSongState {
-  song: Song | null;
+  song: CurrentSong | null;
   isPlaying: boolean;
 }
 
@@ -24,7 +24,7 @@ const currentSongSlice = createSlice({
   name: "currentSong",
   initialState,
   reducers: {
-    setSong: (state, action: PayloadAction<Song>) => {
+    setSong: (state, action: PayloadAction<CurrentSong>) => {
       state.song = action.payload;
       state.isPlaying = true; // click → play
     },

@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import { pause, play } from "@/store/slice/current-song-slice";
 import { RootState } from "@/store/store";
+import { recordRecentlyPlayedSong } from "@/services/RecentlyPlayed/recently-played";
 
 export default function BottomMusicPlayer() {
   const dispatch = useDispatch();
@@ -22,10 +23,29 @@ export default function BottomMusicPlayer() {
   const { song, isPlaying } = useSelector(
     (state: RootState) => state.currentSong,
   );
+  const userId = useSelector((state: RootState) => state.auth.user?._id);
 
   const [isOpen, setIsOpen] = useState(false);
   const [isBottomPlayerOpen, setIsBottomPlayerOpen] = useState(false);
   const [progress, setProgress] = useState(0); // seconds
+  const lastTrackedSongRef = useRef<typeof song>(null);
+
+  useEffect(() => {
+    if (!song) {
+      lastTrackedSongRef.current = null;
+      return;
+    }
+    if (lastTrackedSongRef.current === song) return;
+
+    lastTrackedSongRef.current = song;
+    if (!userId) return;
+
+    try {
+      recordRecentlyPlayedSong(userId, song);
+    } catch (error) {
+      console.error("Could not save recently played song.", error);
+    }
+  }, [song, userId]);
 
   // Initialize audio and event listeners
   useEffect(() => {
