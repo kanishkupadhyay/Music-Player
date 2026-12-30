@@ -40,6 +40,7 @@ export async function POST(request: Request) {
 
     const title = typeof body.title === "string" ? body.title.trim() : "";
     const artist = typeof body.artist === "string" ? body.artist : "";
+    const album = typeof body.album === "string" ? body.album.trim() : "";
     const audioUrl = typeof body.audioUrl === "string" ? body.audioUrl : "";
     const coverImage =
       typeof body.coverImage === "string" ? body.coverImage : "";
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
     const song = await new SongRepository().create({
       title,
       artist,
-      album: "Test",
+      album: album || undefined,
       genre: "test",
       audioUrl,
       coverImage,

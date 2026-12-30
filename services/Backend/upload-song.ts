@@ -5,7 +5,7 @@ import uploadToCloudinary from "./cloudinary-upload";
 
 type UploadSongPayload = Pick<
   ICreateSongForm,
-  "title" | "artist" | "genre" | "coverImage" | "audioUrl"
+  "title" | "artist" | "album" | "genre" | "coverImage" | "audioUrl"
 >;
 
 export default async function uploadSong(data: UploadSongPayload) {
@@ -30,6 +30,7 @@ export default async function uploadSong(data: UploadSongPayload) {
       body: JSON.stringify({
         title: data.title,
         artist: data.artist,
+        album: data.album,
         genre: data.genre,
         audioUrl: audio.secure_url,
         coverImage: cover.secure_url,
