@@ -103,15 +103,16 @@ const SideBar: React.FC<Props> = ({ isOpen, onClose }) => {
                 email={state?.user?.email}
               />
 
-              {/* Mobile only Logout + ToggleTheme */}
+              <button
+                onClick={handleLogout}
+                className="mt-1 mb-2 w-full rounded-md bg-red-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-red-600"
+              >
+                Logout
+              </button>
+
+              {/* Mobile only theme toggle */}
               {isOpen && (
                 <div className="mt-4 flex flex-col items-center justify-center gap-3 md:hidden">
-                  <button
-                    onClick={handleLogout}
-                    className="px-3 py-2 bg-red-500 text-white w-full rounded hover:bg-red-600 transition"
-                  >
-                    Logout
-                  </button>
                   <ToggleTheme />
                 </div>
               )}
