@@ -57,6 +57,7 @@ const ImageUploader = ({
       <span className="text-sm font-medium text-blue-600">Click to upload</span>
       {imagePreview && (
         <button
+          type="button"
           onClick={handleRemoveImage}
           className="text-sm font-medium text-red-600"
         >

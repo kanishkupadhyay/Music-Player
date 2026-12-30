@@ -48,4 +48,4 @@ userSchema.pre("save", async function () {
   this.password = await createHashPassword(this.password);
 });
 
-export const User = mongoose.model("User", userSchema);
+export const User = mongoose.models.User ?? mongoose.model("User", userSchema);

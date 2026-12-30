@@ -3,6 +3,7 @@ export const BackendConstants = {
   USER: {
     REGISTER: "/user/register",
     LOGIN: "/user/login",
+    PROFILE: "/user/profile",
   },
   SINGER: {
     LIST: "/singer",

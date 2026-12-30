@@ -16,4 +16,5 @@ const songLikeSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export const SongLike = mongoose.model("SongLike", songLikeSchema);
+export const SongLike =
+  mongoose.models.SongLike ?? mongoose.model("SongLike", songLikeSchema);

@@ -68,4 +68,5 @@ const singerSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export const Singer = mongoose.model("Singer", singerSchema);
+export const Singer =
+  mongoose.models.Singer ?? mongoose.model("Singer", singerSchema);

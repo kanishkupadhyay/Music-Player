@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
+import Link from "next/link";
 
 const musicalNotes = ["🎵", "🎶", "🎼", "🎧", "🎤"];
 
@@ -79,12 +80,12 @@ const UserProfile = () => {
           )}
 
           {/* Edit Profile Button */}
-          <button
+          <Link
+            href="/profile/edit"
             className="self-start px-8 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg font-semibold shadow-lg transition-shadow duration-300 mt-2 text-white"
-            onClick={() => alert("Edit Profile clicked!")}
           >
             Edit Profile
-          </button>
+          </Link>
         </div>
       </div>
     </div>

@@ -27,4 +27,5 @@ const countrySchema = new mongoose.Schema({
   },
 });
 
-export const Country = mongoose.model("Country", countrySchema);
+export const Country =
+  mongoose.models.Country ?? mongoose.model("Country", countrySchema);
